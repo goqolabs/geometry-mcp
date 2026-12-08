@@ -86,13 +86,20 @@ Same tools and fields on every plan — you pay for volume, not features. Checko
 
 ## Tools
 
+Live `tools/list` on the hosted server currently exposes **8** tools:
+
 | Tool | Purpose | Docs |
 |------|---------|------|
 | `get_date` | Resolve one civil date to stable calendars, seasons, and card identity | [Date identity JSON](https://docs.geometry.app/tools/get-date) |
 | `get_compatibility` | Compare two dates across shared symbolic systems | [Two-date compatibility](https://docs.geometry.app/tools/get-compatibility) |
 | `get_name` | Map a name to cosmic cards plus ~100 Latin cipher sums | [Name → cosmic cards](https://docs.geometry.app/tools/get-name) |
+| `get_age_spread` | Magian Age Spread seat for one person (`birth_date` + `as_of_date`) | [Quickstart](https://docs.geometry.app/quickstart) |
+| `get_age_plate` | Magian Grand Solar Age board (52 seats) by `age_no` | [Quickstart](https://docs.geometry.app/quickstart) |
+| `get_long_range` | Long Range Journey theme card (`birth_date` + `as_of_date`) | [Quickstart](https://docs.geometry.app/quickstart) |
+| `get_team_chemistry` | MLB WS / postseason roster Cosmic stacks | [Team chemistry](https://docs.geometry.app/tools/get-team-chemistry) |
+| `get_plays_numerology` | Play-level HR/K day·jersey patterns (Retrosheet ids) | [Plays numerology](https://docs.geometry.app/tools/get-plays-numerology) |
 
-Coverage focus: **1900–2100**. Ask examples: “What’s the birth card for 1985-03-15?” · “How compatible are 1990-05-14 and 1985-11-02?”
+Soft-launch try path still centers on `get_date` · `get_compatibility` · `get_name`. Coverage focus: **1900–2100**. Ask examples: "What's the birth card for 1985-03-15?" · "How compatible are 1990-05-14 and 1985-11-02?"
 
 ## Support
 
