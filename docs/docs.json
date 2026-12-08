@@ -25,6 +25,9 @@
           "tools/get-date",
           "tools/get-compatibility",
           "tools/get-name",
+          "tools/get-age-spread",
+          "tools/get-age-plate",
+          "tools/get-long-range",
           "tools/get-team-chemistry",
           "tools/get-plays-numerology"
         ]

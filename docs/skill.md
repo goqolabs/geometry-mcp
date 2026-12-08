@@ -23,10 +23,13 @@ Deterministic reference data for date- and name-keyed questions. Same input -> s
 | Any single-date fact — Cosmic card, moon, season, retrograde, calendars, weekday, leap year, `day_ruler` | `get_date` | Production |
 | Two dates — compatibility score + cross-wheel aspects | `get_compatibility` | Production |
 | A name -> Cosmic cards + Latin cipher suite + Expression / Soul Urge / Personality (no money / Life Path flags — those are `get_date`) | `get_name` | Production |
+| Magian Age Spread seat for one person (`birth_date` + `as_of_date`) | `get_age_spread` | Production |
+| Magian Grand Solar Age board — exactly 52 seats by `age_no` (never 90 boards) | `get_age_plate` | Production |
+| Long Range Journey theme card (`birth_date` + `as_of_date`) — not the 52-seat board | `get_long_range` | Production |
 | MLB World Series / postseason roster Cosmic stacks (Retrosheet `team_code`) | `get_team_chemistry` | Production |
 | Play-level day / jersey / HR#·K# patterns (Retrosheet `retro_id`, e.g. `ohtas001` not Lahman `ohtansh01`) | `get_plays_numerology` | Production |
 
-Inputs are a bare `YYYY-MM-DD` (or a name). Resolve natural language to a date before calling. There is no `full=true` flag — MCP/HTTP always returns the complete object.
+Live `tools/list` exposes **8** tools. Soft-launch try path still centers on `get_date` · `get_compatibility` · `get_name`. Inputs are a bare `YYYY-MM-DD` (or a name / `age_no` / Retrosheet id). Resolve natural language to a date before calling. There is no `full=true` flag — MCP/HTTP always returns the complete object.
 
 ## Always / never (the mistakes agents make)
 

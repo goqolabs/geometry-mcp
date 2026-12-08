@@ -1,0 +1,66 @@
+---
+title: get_age_spread
+description: Magian Age Spread seat for one person — birth_date + as_of_date → age_no, seat position, and Cosmic card.
+tag: Production
+---
+
+<Badge color="green">Production</Badge>
+
+<Info>
+  **Status:** Production on Path C (`https://mcp.geometry.app/mcp`).
+</Info>
+
+Person slice of the **Magian Age Spread** (Grand Solar plate). Given a birth date and an as-of date, returns the Cosmic birth card plus that person's seat on the age board (`age_no`, `age_spread_pos`, planet row/col). **Not** the full 52-seat plate → [`get_age_plate`](/tools/get-age-plate). **Not** the 90-year Long Range theme card → [`get_long_range`](/tools/get-long_range).
+
+<Info>
+  **When to use:** "Where is this person on the Age Spread right now / at this age?" **Not** for moon / season / Rx / calendars → [`get_date`](/tools/get-date). **Not** for two-person scoring → [`get_compatibility`](/tools/get-compatibility).
+</Info>
+
+| | |
+|---|---|
+| **Required** | `birth_date` · `as_of_date` (`YYYY-MM-DD`) |
+| **MCP URL** | `https://mcp.geometry.app/mcp` |
+
+**Ask:**
+
+> Use get_age_spread for birth_date 1994-07-05 and as_of_date 2024-10-01.
+
+## Example (teaching excerpt)
+
+Public fixture (Shohei Ohtani civil DOB is public baseball catalog data):
+
+```json
+{
+  "tool": "get_age_spread",
+  "tool_version": "v1.0.0",
+  "engine_chain": "v0.66",
+  "birth_date": "1994-07-05",
+  "as_of_date": "2024-10-01",
+  "cosmic": {
+    "card_no": 36,
+    "unicard_slug": "ten_of_diamonds",
+    "unicard_symbol": "10♦"
+  },
+  "age_spread": {
+    "age_no": 30,
+    "age_civil": 30,
+    "age_spread_pos": 24,
+    "planet_row": "jupiter",
+    "planet_col": "mars",
+    "is_fixed_card": false,
+    "is_fixed_or_semi_fixed": false
+  }
+}
+```
+
+## Notes
+
+- Soft-launch try path still centers on [`get_date`](/tools/get-date) · [`get_compatibility`](/tools/get-compatibility) · [`get_name`](/tools/get-name). This tool is live on `tools/list` for deeper Magian boards.
+- Do not confuse with [`get_long_range`](/tools/get-long-range) (one theme card) or [`get_age_plate`](/tools/get-age-plate) (all 52 seats for one `age_no`).
+
+## See also
+
+- [get_age_plate](/tools/get-age-plate) -- 52-seat board by `age_no`
+- [get_long_range](/tools/get-long-range) -- Long Range Journey theme card
+- [get_date](/tools/get-date) -- one date identity
+- [What you get](/payload-shapes) -- tool menu

@@ -1,0 +1,65 @@
+---
+title: get_age_plate
+description: Magian Grand Solar Age board — one age_no → exactly 52 seats (never 90 boards).
+tag: Production
+---
+
+<Badge color="green">Production</Badge>
+
+<Info>
+  **Status:** Production on Path C (`https://mcp.geometry.app/mcp`).
+</Info>
+
+Full **52-seat** Magian Age Spread / Grand Solar plate for a single `age_no` (0..89, with wrap aliases). No birth date and no PII — board geometry only. **Never** dumps 90 ages in one call.
+
+<Info>
+  **When to use:** inspect one age board (seats, fixed cards, planet row/col). For a **person's seat** on that board → [`get_age_spread`](/tools/get-age-spread). For the **Long Range theme card** → [`get_long_range`](/tools/get-long-range).
+</Info>
+
+| | |
+|---|---|
+| **Required** | `age_no` (integer; 0..89 preferred — wraps via engine) |
+| **MCP URL** | `https://mcp.geometry.app/mcp` |
+
+**Ask:**
+
+> Use get_age_plate for age_no 34.
+
+## Example (teaching excerpt)
+
+```json
+{
+  "tool": "get_age_plate",
+  "tool_version": "v1.0.0",
+  "engine_chain": "v0.66",
+  "age_no": 34,
+  "seat_count": 52,
+  "age_aliases": [34, 124, 214, 304],
+  "also_called": ["age_spread", "grand_solar_spread", "magian_age_board"],
+  "seats": [
+    {
+      "age_spread_pos": 1,
+      "unicard_slug": "two_of_clubs",
+      "unicard_symbol": "2♣",
+      "planet_row": "mercury",
+      "planet_col": "mercury",
+      "is_fixed_card": false,
+      "is_fixed_or_semi_fixed": false
+    }
+  ]
+}
+```
+
+(`seats` has 52 rows; excerpt shows the first.)
+
+## Notes
+
+- `seat_count` is always **52** for a successful plate.
+- Age **0** aligns with the Life plate; Age **89** with Spirit — lore labels are not interchangeable with digit-sum shortcuts.
+- This is **not** the 90-year Long Range Journey table.
+
+## See also
+
+- [get_age_spread](/tools/get-age-spread) -- person seat
+- [get_long_range](/tools/get-long-range) -- theme card
+- [What you get](/payload-shapes) -- tool menu

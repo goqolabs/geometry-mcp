@@ -3,6 +3,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 [![Official MCP Registry](https://img.shields.io/badge/Official_MCP_Registry-listed-2563eb)](https://registry.modelcontextprotocol.io/?q=app.geometry)
 [![Glama Connector](https://img.shields.io/badge/Glama-Connector-00C853)](https://glama.ai/mcp/connectors/app.geometry.mcp/geometry)
+[![Awesome Remote MCP](https://img.shields.io/badge/Awesome-Remote_MCP-informational)](https://github.com/punkpeye/awesome-remote-mcp-servers#other-tools--integrations)
 
 Deterministic temporal reference data for AI builders — calendars, seasons, moon phases, planetary retrogrades, and traditional symbolic systems as stable JSON over [Model Context Protocol](https://modelcontextprotocol.io/).
 
@@ -19,6 +20,7 @@ This repository is the **public docs + listing face** for the hosted GEOMETRY MC
 | **Company** | [Goqo Labs](https://goqo.com) · GitHub org [`goqolabs`](https://github.com/goqolabs) |
 | **Official Registry** | [`app.geometry/mcp`](https://registry.modelcontextprotocol.io/?q=app.geometry) |
 | **Glama** | [Connector listing](https://glama.ai/mcp/connectors/app.geometry.mcp/geometry) · [namespace search](https://glama.ai/mcp/connectors?query=namespace%3Aapp.geometry.mcp) |
+| **Awesome Remote MCP** | [Listed](https://github.com/punkpeye/awesome-remote-mcp-servers#other-tools--integrations) (PR [#758](https://github.com/punkpeye/awesome-remote-mcp-servers/pull/758) merged) |
 
 **Namespaces:** Glama listing id `app.geometry.mcp` ≠ Official MCP Registry name `app.geometry/mcp`. Connect URL is always `https://mcp.geometry.app/mcp`.
 
@@ -93,9 +95,9 @@ Live `tools/list` on the hosted server currently exposes **8** tools:
 | `get_date` | Resolve one civil date to stable calendars, seasons, and card identity | [Date identity JSON](https://docs.geometry.app/tools/get-date) |
 | `get_compatibility` | Compare two dates across shared symbolic systems | [Two-date compatibility](https://docs.geometry.app/tools/get-compatibility) |
 | `get_name` | Map a name to cosmic cards plus ~100 Latin cipher sums | [Name → cosmic cards](https://docs.geometry.app/tools/get-name) |
-| `get_age_spread` | Magian Age Spread seat for one person (`birth_date` + `as_of_date`) | [Quickstart](https://docs.geometry.app/quickstart) |
-| `get_age_plate` | Magian Grand Solar Age board (52 seats) by `age_no` | [Quickstart](https://docs.geometry.app/quickstart) |
-| `get_long_range` | Long Range Journey theme card (`birth_date` + `as_of_date`) | [Quickstart](https://docs.geometry.app/quickstart) |
+| `get_age_spread` | Magian Age Spread seat for one person (`birth_date` + `as_of_date`) | [Age Spread seat](https://docs.geometry.app/tools/get-age-spread) |
+| `get_age_plate` | Magian Grand Solar Age board (52 seats) by `age_no` | [Age plate](https://docs.geometry.app/tools/get-age-plate) |
+| `get_long_range` | Long Range Journey theme card (`birth_date` + `as_of_date`) | [Long Range](https://docs.geometry.app/tools/get-long-range) |
 | `get_team_chemistry` | MLB WS / postseason roster Cosmic stacks | [Team chemistry](https://docs.geometry.app/tools/get-team-chemistry) |
 | `get_plays_numerology` | Play-level HR/K day·jersey patterns (Retrosheet ids) | [Plays numerology](https://docs.geometry.app/tools/get-plays-numerology) |
 
