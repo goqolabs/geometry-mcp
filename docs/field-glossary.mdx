@@ -1,4 +1,4 @@
-﻿---
+---
 title: Field glossary
 description: How to read the fields in a payload — slugs vs names vs numbers, and which `_no` fields are safe to build on.
 ---
@@ -112,9 +112,22 @@ Where a lookup has no match, or a concept does not apply to that date, GEOMETRY 
 | Symbols, glyphs, emoji | `""` |
 | Lists | `[]` |
 
-So `"card_no": 0` alongside `"card_name": "none"` means *no card for this date in this system* — not card number zero. Check for the placeholder, not for `null`.
+So `"card_no": 0` alongside `"card_name": "none"` means *no card for this date in this system* — not card number zero. Prefer the placeholder when a field uses one. When a field is in the `null` table below, treat `null` as the live value.
 
-**One documented exception:** `day_ruler.norse.deity` in [`get_date`](/tools/get-date#day-ruler) is `null` on Saturdays. Old Norse *laugardagr* means "bath day" and carries no deity, so the payload says so rather than inventing one.
+Most missing scalars use those placeholders. Live payloads also return `null` in these cases:
+
+| Field | When it is `null` |
+|---|---|
+| `day_ruler.norse.deity` in [`get_date`](/tools/get-date#day-ruler) | Saturdays. Old Norse *laugardagr* means "bath day" and carries no deity |
+| `norse_runes.wild_rune.rune_name` / `rune_glyph` / `rune_emoji` | `is_wild_date` is `false` |
+| `tarot_majors.greer.hidden_factor` and `tarot_majors.tarot_school.major_3` tarot fields | `in_chain` is `false` |
+| `retrogrades_active[].cazimi_dt` | That body has no cazimi date in the active window |
+| Sidereal `aspects.opposition` / `true_sidereal.relationships.opposition` | No opposition sign on that wheel |
+| [`get_name`](/tools/get-name) `words[]` row with `name_role: "full"` | `word_name` and `word_ord` |
+| [`get_name`](/tools/get-name) `cipher_legend[].uses_9` | That cipher does not use a 9-reduction flag |
+| [`get_asset`](/tools/get-asset) `as_of_date` | Optional as-of was omitted |
+| [`get_asset`](/tools/get-asset) `asset.alt_code_array` | The asset has no aliases |
+| [`get_asset`](/tools/get-asset) `asset.chain_code` | Equities — chain applies to crypto |
 
 Catalog numbers are non-negative. If you ever see a negative value in a `_no` field, that is a bug — please [report it](/support).
 

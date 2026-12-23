@@ -28,8 +28,8 @@ These tools cover a single-date **Cosmic card**, a two-date score (**Cosmic card
 ## Payload conventions
 
 - String fields are **lowercase**, except glyph / symbol fields (for example `unicard_symbol`)
-- Missing values use typed sentinels — `0`, `"none"`, `""`, `[]` — not `null`, so a block keeps the same shape whether or not the concept applies. Check for the placeholder, not for `null`. **Documented exceptions:** `day_ruler.norse.deity` is `null` on Saturdays (see [Field glossary](/field-glossary)); [`get_asset`](/tools/get-asset) returns `as_of_date: null` when the optional as-of is omitted, and `asset.alt_code_array` may be `null` when the asset has no aliases
-- There is **no** `full_payload` flag. Each tool’s only inputs are its date (or name) fields. MCP and HTTP responses always include the complete object
+- Most missing values use typed sentinels — `0`, `"none"`, `""`, `[]`. Live payloads also return `null` in the cases listed on the [Field glossary](/field-glossary), including Saturday `day_ruler.norse.deity` and [`get_asset`](/tools/get-asset) fields `as_of_date`, `asset.alt_code_array`, and equity `asset.chain_code`
+- There is **no** `full_payload` flag. Each tool’s inputs are the fields on its tool page (date, name, `age_no`, Retrosheet id, or `asset_code`). MCP and HTTP responses always include the complete object
 - Chat UIs may summarize. To see every field in chat, ask the agent for the **raw tool result** — that instruction is to the model, not a GEOMETRY parameter
 
 ## Sign object

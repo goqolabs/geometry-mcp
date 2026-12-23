@@ -35,7 +35,7 @@ Live `tools/list` exposes **9** tools. **Production** is Family A only: `get_dat
 ## Always / never (the mistakes agents make)
 
 - NEVER retype rare Unicode glyphs from memory. Paste the tool's bytes unchanged. `alchemical_symbol` (U+1F700–U+1F77F) and planetary glyphs corrupt into lookalike emoji (e.g. U+1F70A -> water wave). That is an LLM serialization hazard, not a GEOMETRY defect. Verify by codepoint.
-- Missing scalars are typed sentinels, never `null`: `0` / `"none"` / `""` / `[]`. Exceptions: `day_ruler.norse.deity` is `null` on Saturdays (laugardagr has no deity); `get_asset` returns `as_of_date: null` when as-of is omitted, and `asset.alt_code_array` may be `null`. `_no` fields are non-negative.
+- Most missing scalars are typed sentinels: `0` / `"none"` / `""` / `[]`. Live payloads also return `null` in the cases listed at https://docs.geometry.app/field-glossary — including Saturday `day_ruler.norse.deity`, and `get_asset` fields `as_of_date`, `asset.alt_code_array`, and equity `asset.chain_code`. `_no` fields are non-negative.
 - `_no` fields are opaque catalog ids for tracing — key on names and slugs, never on `_no`. Tradition-number exceptions that DO carry meaning: `card_no`, `tarot_no`, `iching_no`, `atomic_no`, `chakra_no`, `house_no`, `pada_no`.
 - Sort `planetary_spread` by `spread_pos` (1–14: sun…phoenix), not by JSON key order.
 - Cosmic card = birth card = life card = sun card — one identity (aliases under `cosmic.also_called` / `planetary_spread.sun`).

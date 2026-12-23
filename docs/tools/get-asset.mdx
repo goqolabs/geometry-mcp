@@ -78,7 +78,7 @@ The sample below is a **shortened teaching excerpt** from a live Path C call. A 
 }
 ```
 
-When `as_of_date` is omitted, success payloads still include `as_of_date: null`. That is a documented exception to the usual typed-sentinel rule on [What you get](/payload-shapes). Nested `get_date` / `get_name` blocks keep their own sentinel rules.
+When `as_of_date` is omitted, success payloads still include `as_of_date: null`. `asset.alt_code_array` is `null` when the asset has no aliases. Equity rows return `asset.chain_code: null` because chain applies to crypto. Nested `get_date` / `get_name` blocks keep the live `null` fields listed on the [Field glossary](/field-glossary).
 
 ## as_of_date (cosmic as-of)
 
