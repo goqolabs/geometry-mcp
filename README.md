@@ -88,7 +88,7 @@ Same tools and fields on every plan — you pay for volume, not features. Checko
 
 ## Tools
 
-Live `tools/list` on the hosted server currently exposes **8** tools:
+Live `tools/list` on the hosted server currently exposes **9** tools:
 
 | Tool | Purpose | Docs |
 |------|---------|------|
@@ -100,6 +100,7 @@ Live `tools/list` on the hosted server currently exposes **8** tools:
 | `get_long_range` | Long Range Journey theme card (`birth_date` + `as_of_date`) | [Long Range](https://docs.geometry.app/tools/get-long-range) |
 | `get_team_chemistry` | MLB WS / postseason roster Cosmic stacks | [Team chemistry](https://docs.geometry.app/tools/get-team-chemistry) |
 | `get_plays_numerology` | Play-level HR/K day·jersey patterns (Retrosheet ids) | [Plays numerology](https://docs.geometry.app/tools/get-plays-numerology) |
+| `get_asset` | Market `asset_code` → canonical birthday + date / name identity | [Asset identity](https://docs.geometry.app/tools/get-asset) |
 
 Soft-launch try path still centers on `get_date` · `get_compatibility` · `get_name`. Coverage focus: **1900–2100**. Ask examples: "What's the birth card for 1985-03-15?" · "How compatible are 1990-05-14 and 1985-11-02?"
 

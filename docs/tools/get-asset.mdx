@@ -1,0 +1,152 @@
+---
+title: get_asset
+description: Market asset_code → verified canonical birthday, then Cosmic get_date + get_name. Optional as_of_date adds Age Spread and Long Range.
+tag: Production
+---
+
+<Badge color="green">Production</Badge>
+
+<Info>
+  **Status:** Production on Path C (`https://mcp.geometry.app/mcp`). Live `tools/list` exposes this as tool **9**.
+</Info>
+
+Resolve a market **`asset_code`** (or an alias in `alt_code_array`) to the asset’s **verified canonical birthday**, then compose the existing [`get_date`](/tools/get-date) and [`get_name`](/tools/get-name) payloads. Optional **`as_of_date`** adds Magian [`get_age_spread`](/tools/get-age-spread) and [`get_long_range`](/tools/get-long-range) for that birthday.
+
+<Info>
+  **When to use:** a known ticker such as `btc`, `eth`, or `aapl` when you need the asset’s origin date identity and current-name decode. **Not** for price series, ratios, or charts — those stay on first-party market views. **Not** for a bare civil date → [`get_date`](/tools/get-date). **Not** for a free-text name → [`get_name`](/tools/get-name).
+</Info>
+
+| | |
+|---|---|
+| **Required** | `asset_code` — e.g. `btc`, `eth`, `aapl` (case-insensitive; also checks `alt_code_array`) |
+| **Optional** | `as_of_date` — `YYYY-MM-DD`. Cosmic as-of for `age_spread` / `long_range` only |
+| **Version** | `v0.1.0` |
+| **MCP URL** | `https://mcp.geometry.app/mcp` |
+
+**Ask:**
+
+> Use get_asset for btc.
+
+**Ask (with cosmic as-of):**
+
+> Use get_asset for btc as_of_date 2020-01-01.
+
+The sample below is a **shortened teaching excerpt** from a live Path C call. A full response includes the complete `origin_date` (`get_date`) and `destiny_name` (`get_name`) objects.
+
+## Example response
+
+```json
+{
+  "tool": "get_asset",
+  "tool_version": "v0.1.0",
+  "engine_chain": "v0.66",
+  "asset_code": "btc",
+  "as_of_date": null,
+  "as_of_semantics": "cosmic_as_of",
+  "as_of_note": "as_of_date positions long_range / age_spread only. It does not change destiny_name (current asset_name). Identity-as-of requires SCD2.",
+  "asset": {
+    "asset_no": 1,
+    "asset_symbol": "₿",
+    "asset_code": "btc",
+    "chain_code": "bitcoin",
+    "venue_code": "dex",
+    "asset_class": "crypto",
+    "asset_name": "bitcoin",
+    "asset_group": "layer1",
+    "asset_type": "coin",
+    "alt_code_array": null
+  },
+  "canonical_event": {
+    "event_no": 1,
+    "event_code": "genesis_block",
+    "event_dt": "2009-01-03",
+    "event_name": "bitcoin genesis block",
+    "is_canonical": true
+  },
+  "origin_date": {
+    "tool": "get_date",
+    "tool_version": "v2.8.1.2",
+    "date": "2009-01-03",
+    "cosmic": { "card_no": 50, "unicard_symbol": "J♠", "unicard_name": "jack of spades" }
+  },
+  "destiny_name": {
+    "tool": "get_name",
+    "tool_version": "v2.5.0",
+    "full_name": "BITCOIN",
+    "words": [{ "card": { "card_name": "seven of spades", "card_code": "7s" } }]
+  }
+}
+```
+
+When `as_of_date` is omitted, success payloads still include `as_of_date: null`. That is a documented exception to the usual typed-sentinel rule on [What you get](/payload-shapes). Nested `get_date` / `get_name` blocks keep their own sentinel rules.
+
+## as_of_date (cosmic as-of)
+
+`as_of_date` does **not** rewrite the asset birthday or the current `asset_name`. It only positions Age Spread and Long Range:
+
+| Field | Meaning |
+|---|---|
+| `as_of_semantics` | always `cosmic_as_of` |
+| `age_spread` | present only when `as_of_date` is set — full [`get_age_spread`](/tools/get-age-spread) for `canonical_event.event_dt` × `as_of_date` |
+| `long_range` | present only when `as_of_date` is set — full [`get_long_range`](/tools/get-long-range) for the same pair |
+| `destiny_name` | always the **current** `asset_name` (live `btc` → `BITCOIN`) |
+
+Live `btc` + `2020-01-01`: `age_spread.age_spread.age_no` = **10**, `long_range.long_range.theme_card.unicard_symbol` = **5♦**. Canonical birthday stays `2009-01-03`.
+
+Invalid `as_of_date` (not `YYYY-MM-DD`, or outside the engine window) returns JSON-RPC `-32602` with `error_code` `invalid_date`.
+
+## Supported codes
+
+Live Path C resolved these **19** codes that have a verified canonical birthday:
+
+| `asset_code` | Name | Class | Canonical `event_dt` | `event_code` |
+|---|---|---|---|---|
+| `btc` | bitcoin | crypto | 2009-01-03 | `genesis_block` |
+| `eth` | ethereum | crypto | 2015-07-30 | `mainnet_launch` |
+| `xrp` | xrp | crypto | 2012-06-02 | `genesis_block` |
+| `sol` | solana | crypto | 2020-03-16 | `mainnet_launch` |
+| `ada` | cardano | crypto | 2017-09-23 | `genesis_block` |
+| `bch` | bitcoin cash | crypto | 2017-08-01 | `hard_fork` |
+| `ltc` | litecoin | crypto | 2011-10-07 | `genesis_block` |
+| `cvx` | convex finance | crypto | 2021-05-17 | `token_generation_event` |
+| `crv` | curve dao token | crypto | 2020-08-13 | `token_generation_event` |
+| `night` | midnight night | crypto | 2025-12-04 | `token_generation_event` |
+| `aapl` | apple | equity | 1980-12-12 | `ipo` |
+| `msft` | microsoft | equity | 1986-03-13 | `ipo` |
+| `amzn` | amazon | equity | 1997-05-15 | `ipo` |
+| `googl` | alphabet | equity | 2004-08-19 | `ipo` |
+| `meta` | meta platforms | equity | 2012-05-18 | `ipo` |
+| `nvda` | nvidia | equity | 1999-01-22 | `ipo` |
+| `tsla` | tesla | equity | 2010-06-29 | `ipo` |
+| `keel` | keel infrastructure | equity | 2018-10-11 | `incorporation` |
+| `mara` | mara holdings | equity | 2012-05-04 | `ipo` |
+
+**Aliases** (live): `goog` → `googl`, `fb` → `meta`, `bitf` → `keel`. Exact `asset_code` wins if an alias collides with another row’s code.
+
+`usd` exists as the fiat ratio unit and returns `canonical_event_missing` — there is no verified birthday to compose.
+
+Unknown tickers such as `xbt` return `asset_not_found`. This tool does not invent aliases.
+
+## Errors
+
+| `error` / `error_code` | Meaning |
+|---|---|
+| `missing_asset_code` | Empty or omitted `asset_code` |
+| `asset_not_found` | No active asset for that code or alias |
+| `canonical_event_missing` | Asset exists, but no verified canonical birthday is seeded |
+| `invalid_date` | Bad `as_of_date` (JSON-RPC `-32602`) |
+
+## Notes
+
+- Lookup is **deterministic**: same `asset_code` (+ optional `as_of_date`) → same JSON.
+- `origin_date` is the full [`get_date`](/tools/get-date) payload for `canonical_event.event_dt`.
+- `destiny_name` is the full [`get_name`](/tools/get-name) payload for the current `asset_name`.
+- Soft-launch try path still centers on `get_date` · `get_compatibility` · `get_name`. This tool is live on `tools/list`.
+
+## Related
+
+- [get_date](/tools/get-date) — date identity for the canonical birthday
+- [get_name](/tools/get-name) — name decode for `asset_name`
+- [get_age_spread](/tools/get-age-spread) — Magian seat when `as_of_date` is set
+- [get_long_range](/tools/get-long-range) — Long Range theme when `as_of_date` is set
+- [What you get](/payload-shapes) — tool menu

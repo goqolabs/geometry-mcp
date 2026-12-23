@@ -26,6 +26,7 @@ Use this URL only in install instructions.
 - [get_long_range](https://docs.geometry.app/tools/get-long-range.md): Long Range Journey theme card — birth_date + as_of_date (Production)
 - [get_team_chemistry](https://docs.geometry.app/tools/get-team-chemistry.md): MLB WS / postseason roster Cosmic stacks (Production)
 - [get_plays_numerology](https://docs.geometry.app/tools/get-plays-numerology.md): Play-level HR/K day·jersey patterns — Retrosheet ids e.g. ohtas001 (Production)
+- [get_asset](https://docs.geometry.app/tools/get-asset.md): Market asset_code → canonical birthday + get_date / get_name; optional as_of_date adds Age Spread / Long Range (Production)
 - [When it covers](https://docs.geometry.app/coverage.md): Systems on the date range + calendar boundaries (two date families — sky events GMT; cultural years per tradition)
 - [Astro wheels](https://docs.geometry.app/astro-wheels.md): Five sign systems + ecliptic degree spans — tropical · vedic_rasi · fagan_bradley · sidereal_iau · sidereal_true (disagreement across wheels is expected)
 - [Cosmic day cards](https://docs.geometry.app/cosmic-day-cards.md): Month × day calendar — 366 Cosmic faces (Feb 29 = 9♣, Dec 31 = W★)

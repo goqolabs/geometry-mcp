@@ -28,13 +28,14 @@ Deterministic reference data for date- and name-keyed questions. Same input -> s
 | Long Range Journey theme card (`birth_date` + `as_of_date`) — not the 52-seat board | `get_long_range` | Production |
 | MLB World Series / postseason roster Cosmic stacks (Retrosheet `team_code`) | `get_team_chemistry` | Production |
 | Play-level day / jersey / HR#·K# patterns (Retrosheet `retro_id`, e.g. `ohtas001` not Lahman `ohtansh01`) | `get_plays_numerology` | Production |
+| Market `asset_code` → verified canonical birthday + `get_date` / `get_name` (optional `as_of_date` adds Age Spread / Long Range). Not prices | `get_asset` | Production |
 
-Live `tools/list` exposes **8** tools. Soft-launch try path still centers on `get_date` · `get_compatibility` · `get_name`. Inputs are a bare `YYYY-MM-DD` (or a name / `age_no` / Retrosheet id). Resolve natural language to a date before calling. There is no `full=true` flag — MCP/HTTP always returns the complete object.
+Live `tools/list` exposes **9** tools. Soft-launch try path still centers on `get_date` · `get_compatibility` · `get_name`. Inputs are a bare `YYYY-MM-DD` (or a name / `age_no` / Retrosheet id / `asset_code`). Resolve natural language to a date before calling. There is no `full=true` flag — MCP/HTTP always returns the complete object.
 
 ## Always / never (the mistakes agents make)
 
 - NEVER retype rare Unicode glyphs from memory. Paste the tool's bytes unchanged. `alchemical_symbol` (U+1F700–U+1F77F) and planetary glyphs corrupt into lookalike emoji (e.g. U+1F70A -> water wave). That is an LLM serialization hazard, not a GEOMETRY defect. Verify by codepoint.
-- Missing scalars are typed sentinels, never `null`: `0` / `"none"` / `""` / `[]`. One exception: `day_ruler.norse.deity` is `null` on Saturdays (laugardagr has no deity). `_no` fields are non-negative.
+- Missing scalars are typed sentinels, never `null`: `0` / `"none"` / `""` / `[]`. Exceptions: `day_ruler.norse.deity` is `null` on Saturdays (laugardagr has no deity); `get_asset` returns `as_of_date: null` when as-of is omitted, and `asset.alt_code_array` may be `null`. `_no` fields are non-negative.
 - `_no` fields are opaque catalog ids for tracing — key on names and slugs, never on `_no`. Tradition-number exceptions that DO carry meaning: `card_no`, `tarot_no`, `iching_no`, `atomic_no`, `chakra_no`, `house_no`, `pada_no`.
 - Sort `planetary_spread` by `spread_pos` (1–14: sun…phoenix), not by JSON key order.
 - Cosmic card = birth card = life card = sun card — one identity (aliases under `cosmic.also_called` / `planetary_spread.sun`).
