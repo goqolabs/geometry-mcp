@@ -23,14 +23,14 @@ Deterministic reference data for date- and name-keyed questions. Same input -> s
 | Any single-date fact — Cosmic card, moon, season, retrograde, calendars, weekday, leap year, `day_ruler` | `get_date` | Production |
 | Two dates — compatibility score + cross-wheel aspects | `get_compatibility` | Production |
 | A name -> Cosmic cards + Latin cipher suite + Expression / Soul Urge / Personality (no money / Life Path flags — those are `get_date`) | `get_name` | Production |
-| Magian Age Spread seat for one person (`birth_date` + `as_of_date`) | `get_age_spread` | Production |
-| Magian Grand Solar Age board — exactly 52 seats by `age_no` (never 90 boards) | `get_age_plate` | Production |
-| Long Range Journey theme card (`birth_date` + `as_of_date`) — not the 52-seat board | `get_long_range` | Production |
-| MLB World Series / postseason roster Cosmic stacks (Retrosheet `team_code`) | `get_team_chemistry` | Production |
-| Play-level day / jersey / HR#·K# patterns (Retrosheet `retro_id`, e.g. `ohtas001` not Lahman `ohtansh01`) | `get_plays_numerology` | Production |
-| Market `asset_code` → verified canonical birthday + `get_date` / `get_name` (optional `as_of_date` adds Age Spread / Long Range). Not prices | `get_asset` | Production |
+| Magian Age Spread seat for one person (`birth_date` + `as_of_date`) | `get_age_spread` | Beta |
+| Magian Grand Solar Age board — exactly 52 seats by `age_no` (never 90 boards) | `get_age_plate` | Beta |
+| Long Range Journey theme card (`birth_date` + `as_of_date`) — not the 52-seat board | `get_long_range` | Beta |
+| MLB World Series / postseason roster Cosmic stacks (Retrosheet `team_code`) | `get_team_chemistry` | Beta |
+| Play-level day / jersey / HR#·K# patterns (Retrosheet `retro_id`, e.g. `ohtas001` not Lahman `ohtansh01`) | `get_plays_numerology` | Beta |
+| Market `asset_code` → verified canonical birthday + `get_date` / `get_name` (optional `as_of_date` adds Age Spread / Long Range). Not prices | `get_asset` | Beta |
 
-Live `tools/list` exposes **9** tools. Soft-launch try path still centers on `get_date` · `get_compatibility` · `get_name`. Inputs are a bare `YYYY-MM-DD` (or a name / `age_no` / Retrosheet id / `asset_code`). Resolve natural language to a date before calling. There is no `full=true` flag — MCP/HTTP always returns the complete object.
+Live `tools/list` exposes **9** tools. **Production** is Family A only: `get_date` · `get_compatibility` · `get_name`. Tools 4–9 are **Beta** (live, still deepening). Soft-launch try path still centers on Family A. Inputs are a bare `YYYY-MM-DD` (or a name / `age_no` / Retrosheet id / `asset_code`). Resolve natural language to a date before calling. There is no `full=true` flag — MCP/HTTP always returns the complete object.
 
 ## Always / never (the mistakes agents make)
 

@@ -102,7 +102,7 @@ Live `tools/list` on the hosted server currently exposes **9** tools:
 | `get_plays_numerology` | Play-level HR/K day·jersey patterns (Retrosheet ids) | [Plays numerology](https://docs.geometry.app/tools/get-plays-numerology) |
 | `get_asset` | Market `asset_code` → canonical birthday + date / name identity | [Asset identity](https://docs.geometry.app/tools/get-asset) |
 
-Soft-launch try path still centers on `get_date` · `get_compatibility` · `get_name`. Coverage focus: **1900–2100**. Ask examples: "What's the birth card for 1985-03-15?" · "How compatible are 1990-05-14 and 1985-11-02?"
+**Production:** `get_date` · `get_compatibility` · `get_name`. **Beta:** `get_age_spread` · `get_age_plate` · `get_long_range` · `get_team_chemistry` · `get_plays_numerology` · `get_asset` (live on `tools/list`, still deepening). Soft-launch try path still centers on Family A. Coverage focus: **1900–2100**. Ask examples: "What's the birth card for 1985-03-15?" · "How compatible are 1990-05-14 and 1985-11-02?"
 
 ## Support
 
