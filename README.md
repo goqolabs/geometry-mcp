@@ -64,7 +64,7 @@ Builders with a portal key (never commit a real `zpka_`):
 {
   "mcpServers": {
     "geometry": {
-      "url": "https://mcp.geometry.app/mcp?key=YOUR_KEY"
+      "url": "https://mcp.geometry.app/mcp?key=PASTE_YOUR_KEY_HERE"
     }
   }
 }
@@ -79,7 +79,7 @@ Limits apply on the free try path — see [pricing](https://geometry.app/pricing
 For a stable sandbox quota or paid volume, subscribe in the Developer Portal, then append your key:
 
 ```
-https://mcp.geometry.app/mcp?key=YOUR_KEY
+https://mcp.geometry.app/mcp?key=PASTE_YOUR_KEY_HERE
 ```
 
 Same tools and fields on every plan — you pay for volume, not features. Checkout is the official Zuplo Developer Portal (`https://geometry-main-bf0a4d2.zuplo.site/pricing`), then Stripe — [Billing](https://docs.geometry.app/billing) · [Connect & keys](https://docs.geometry.app/connect-and-keys) · [Pricing](https://geometry.app/pricing/).
