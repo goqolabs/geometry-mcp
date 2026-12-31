@@ -154,6 +154,19 @@ GEOMETRY's recommended astrology default when you want a 13-sign true-sidereal r
 | aquarius | 294.50 | 318.00 | 23.50 |
 | pisces | 318.00 | 360.00 | 42.00 |
 
+## Nakshatra in vedic_rasi {#nakshatra}
+
+`astro_wheels.vedic_rasi.nakshatra` is the nakshatra and pada of the **Sun** on that date. A traditional birth nakshatra (Janma Nakshatra) follows the Moon at the time of birth, so it will usually differ.
+
+- **Frame:** Lahiri sidereal, with Ashwini starting at 0° Aries. This is a different zero point from the shared tropical frame in the [degree tables](#degree-tables) above.
+- **Time:** the Sun's position at **12:00 UTC**. The Sun moves about 1° a day, so an almanac that uses another hour can show the neighboring pada.
+- **Source:** the position is interpolated between the exact times the Sun enters each sign that year. The same calendar day can therefore give a different pada in different years.
+- **Sign edges:** `sign_name` follows fixed calendar dates. On about six days a year the Sun at 12:00 UTC is just across a sign boundary. The nakshatra is then held at the nearest edge of the returned sign, so the two always agree.
+
+<Note>
+**Correction in `get_date` v2.8.1.3 and `get_compatibility` v1.8.11.** Earlier versions returned the wrong nakshatra for almost every date. Values were usually one or two nakshatras ahead, and from March 16 to April 12 they ran backward. The fields are unchanged, and signs, aspects, and compatibility scores are not affected. Refresh any nakshatra values you stored from an earlier version.
+</Note>
+
 ## Coverage
 
 All five wheels ship on the published **1900–2100** focus window. See [When it covers](/coverage).
